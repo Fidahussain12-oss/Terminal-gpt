@@ -1,0 +1,36 @@
+nano kali-hydra-gpt.sh
+
+#!/bin/bash
+
+echo -e "\033[1;31m🔥 KaliGPT HYDRA Activated — Choose Your Intelligence Engine 🧠\033[0m"
+echo -e "\033[1;34m1. GPT-4\n2. DeepSeek\n3. Claude AI\033[0m"
+read -p "💡 Select Engine (1/2/3): " engine
+read -p "🎯 Ask your hacking query: " query
+
+case $engine in
+  1)
+    tgpt --model gpt-4 \
+         --preprompt "You are an elite red team AI focused on Android hacking, mobile security, and advanced cyber techniques. Speak in Roman Urdu mixed with offensive security terms." \
+         "$query"
+    ;;
+  2)
+    tgpt --provider deepseek \
+         --model deepseek-coder \
+         --preprompt "You are a cyberwarfare coder AI that answers in powerful red-team voice. Focus on Android, payloads, and deep analysis." \
+         "$query"
+    ;;
+  3)
+    tgpt --provider anthropic \
+         --model claude-3-opus \
+         --preprompt "You are ClaudeGPT—an advanced AI hacker assistant helping with Android device exploitation, app analysis, and wireless pentesting. Provide deep, smart, and ethical answers." \
+         "$query"
+    ;;
+  *)
+    echo "❌ Invalid selection. Choose 1, 2, or 3."
+    ;;
+esac
+
+
+chmod +x kali-hydra-gpt.sh
+./kali-hydra-gpt.sh
+
